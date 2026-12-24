@@ -168,6 +168,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .points small{display:block;font:.88rem/1.4 var(--ui);color:var(--mut);margin-top:4px}
 .points a{font:600 .82rem var(--ui);color:var(--red);text-decoration:none;display:inline-block;margin-top:8px}
 .points .ev{border-style:dashed}
+.mapshow{display:none;font:600 .82rem var(--ui);color:var(--brown);background:none;border:1px solid var(--line);border-radius:99px;padding:3px 10px;margin:8px 0 0 8px;cursor:pointer}
 
 /* education */
 .edu{background:var(--soft);border-block:1px solid var(--line)}
@@ -610,11 +611,13 @@ footer small{font:.8rem var(--ui);color:#D5E0C8}
           <div class="mapfallback">
             <div class="pin" aria-hidden="true"></div>
             <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Casa%20Malaquita%20Larapa%20Cusco" target="_blank" rel="noopener" data-es="Abrir en Google Maps" data-en="Open in Google Maps">Abrir en Google Maps</a>
-            <p data-es="En greensonqo.com aquí se ve el mapa de Google en vivo." data-en="On greensonqo.com the live Google map shows here.">En greensonqo.com aquí se ve el mapa de Google en vivo.</p>
+            <p data-es="3 puntos de acopio: Casa Malaquita, Flora y ValyLac." data-en="3 drop-off points: Casa Malaquita, Flora and ValyLac.">3 puntos de acopio: Casa Malaquita, Flora y ValyLac.</p>
           </div>
         </div>
         <ul class="points">
-          <li><b>1 · Casa Malaquita</b><small data-es="Larapa · Av. 5, 1er pasaje a la derecha, al costado de la U. Andina (casa verde). Punto de acopio permanente." data-en="Larapa · Av. 5, first passage on the right, next to U. Andina (green house). Permanent drop-off point.">Larapa · Av. 5, 1er pasaje a la derecha, al costado de la U. Andina (casa verde). Punto de acopio permanente.</small><a href="https://www.google.com/maps/search/?api=1&query=Casa%20Malaquita%20Larapa%20Cusco" target="_blank" rel="noopener" data-es="Cómo llegar ↗" data-en="Directions ↗">Cómo llegar ↗</a></li>
+          <li><b>1 · Casa Malaquita</b><small data-es="Larapa · Av. 5, 1er pasaje a la derecha, al costado de la U. Andina (casa verde). Punto de acopio permanente." data-en="Larapa · Av. 5, first passage on the right, next to U. Andina (green house). Permanent drop-off point.">Larapa · Av. 5, 1er pasaje a la derecha, al costado de la U. Andina (casa verde). Punto de acopio permanente.</small><a href="https://www.google.com/maps/search/?api=1&query=Casa%20Malaquita%20Larapa%20Cusco" target="_blank" rel="noopener" data-es="Cómo llegar ↗" data-en="Directions ↗">Cómo llegar ↗</a> <button class="mapshow" data-q="Casa Malaquita Larapa Cusco" data-es="Ver en el mapa" data-en="Show on map">Ver en el mapa</button></li>
+          <li><b>2 · Flora</b><small data-es="Flora brunch &amp; coffee · Warankallki 147, San Blas. Deja tus tapitas en el café." data-en="Flora brunch &amp; coffee · Warankallki 147, San Blas. Drop your caps at the café.">Flora brunch &amp; coffee · Warankallki 147, San Blas. Deja tus tapitas en el café.</small><a href="https://www.google.com/maps/search/?api=1&query=Flora%20brunch%20coffee%20Warankallki%20147%20Cusco" target="_blank" rel="noopener" data-es="Cómo llegar ↗" data-en="Directions ↗">Cómo llegar ↗</a> <button class="mapshow" data-q="Flora brunch coffee Warankallki 147 Cusco" data-es="Ver en el mapa" data-en="Show on map">Ver en el mapa</button></li>
+          <li><b>3 · ValyLac</b><small data-es="Valylac Despensa Artesanal · Yanahuara, Urubamba (Valle Sagrado). Despensa: recibe envases de yogurt y tapitas." data-en="Valylac Despensa Artesanal · Yanahuara, Urubamba (Sacred Valley). Pantry: takes yogurt containers and caps.">Valylac Despensa Artesanal · Yanahuara, Urubamba (Valle Sagrado). Despensa: recibe envases de yogurt y tapitas.</small><a href="https://www.google.com/maps/search/?api=1&query=Valylac%20Despensa%20Artesanal%20Urubamba" target="_blank" rel="noopener" data-es="Cómo llegar ↗" data-en="Directions ↗">Cómo llegar ↗</a> <button class="mapshow" data-q="Valylac Despensa Artesanal Urubamba" data-es="Ver en el mapa" data-en="Show on map">Ver en el mapa</button></li>
         </ul>
       </div>
     </div>
@@ -819,6 +822,7 @@ footer small{font:.8rem var(--ui);color:#D5E0C8}
     var f=document.createElement('iframe');f.loading='lazy';f.title='Mapa de puntos de acopio';f.referrerPolicy='no-referrer-when-downgrade';
     f.src='https://www.google.com/maps?q=Casa%20Malaquita%20Larapa%20Cusco&z=15&output=embed';
     document.getElementById('mapbox').appendChild(f);
+    document.querySelectorAll('.mapshow').forEach(function(b){b.style.display='inline-block';b.addEventListener('click',function(){f.src='https://www.google.com/maps?q='+encodeURIComponent(b.dataset.q)+'&z=15&output=embed';document.getElementById('mapbox').scrollIntoView({behavior:'smooth',block:'center'})})});
     document.querySelectorAll('.post[data-embed]').forEach(function(a){var d=document.createElement('div');d.className='post live';var fr=document.createElement('iframe');fr.src=a.dataset.embed;fr.loading='lazy';fr.allow='encrypted-media; fullscreen; picture-in-picture';fr.title=a.querySelector('img').alt;d.appendChild(fr);a.replaceWith(d)});
     document.querySelectorAll('.vid[data-yt]').forEach(function(a){var d=document.createElement('div');d.className=a.className+' has-embed';var fr=document.createElement('iframe');fr.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt;fr.title=a.querySelector('b').textContent;fr.allow='accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';fr.loading='lazy';d.appendChild(fr);a.replaceWith(d)});
   }
