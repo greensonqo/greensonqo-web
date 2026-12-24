@@ -615,9 +615,9 @@ footer small{font:.8rem var(--ui);color:#D5E0C8}
           </div>
         </div>
         <ul class="points">
-          <li><b>1 · Flora</b><small data-es="Flora brunch &amp; coffee · Warankallki 147, San Blas. Deja tus tapitas en el café." data-en="Flora brunch &amp; coffee · Warankallki 147, San Blas. Drop your caps at the café.">Flora brunch &amp; coffee · Warankallki 147, San Blas. Deja tus tapitas en el café.</small><a href="https://www.google.com/maps/search/?api=1&query=Flora%20brunch%20coffee%20Warankallki%20147%20Cusco" target="_blank" rel="noopener" data-es="Cómo llegar ↗" data-en="Directions ↗">Cómo llegar ↗</a> <button class="mapshow" data-q="Flora brunch coffee Warankallki 147 Cusco" data-es="Ver en el mapa" data-en="Show on map">Ver en el mapa</button></li>
-          <li><b>2 · Casa Malaquita</b><small data-es="Larapa · Av. 5, 1er pasaje a la derecha, al costado de la U. Andina (casa verde). Punto de acopio permanente." data-en="Larapa · Av. 5, first passage on the right, next to U. Andina (green house). Permanent drop-off point.">Larapa · Av. 5, 1er pasaje a la derecha, al costado de la U. Andina (casa verde). Punto de acopio permanente.</small><a href="https://www.google.com/maps/search/?api=1&query=Casa%20Malaquita%20Larapa%20Cusco" target="_blank" rel="noopener" data-es="Cómo llegar ↗" data-en="Directions ↗">Cómo llegar ↗</a> <button class="mapshow" data-q="Casa Malaquita Larapa Cusco" data-es="Ver en el mapa" data-en="Show on map">Ver en el mapa</button></li>
-          <li><b>3 · ValyLac</b><small data-es="Valylac Despensa Artesanal · Yanahuara, Urubamba (Valle Sagrado). Despensa: recibe envases de yogurt y tapitas." data-en="Valylac Despensa Artesanal · Yanahuara, Urubamba (Sacred Valley). Pantry: takes yogurt containers and caps.">Valylac Despensa Artesanal · Yanahuara, Urubamba (Valle Sagrado). Despensa: recibe envases de yogurt y tapitas.</small><a href="https://www.google.com/maps/search/?api=1&query=Valylac%20Despensa%20Artesanal%20Urubamba" target="_blank" rel="noopener" data-es="Cómo llegar ↗" data-en="Directions ↗">Cómo llegar ↗</a> <button class="mapshow" data-q="Valylac Despensa Artesanal Urubamba" data-es="Ver en el mapa" data-en="Show on map">Ver en el mapa</button></li>
+          <li><b>1 · Flora</b><small data-es="Flora brunch &amp; coffee · Warankallki 147, San Blas. Deja tus tapitas en el café." data-en="Flora brunch &amp; coffee · Warankallki 147, San Blas. Drop your caps at the café.">Flora brunch &amp; coffee · Warankallki 147, San Blas. Deja tus tapitas en el café.</small><a href="https://www.google.com/maps/search/?api=1&query=Flora%20brunch%20coffee%20Warankallki%20147%20Cusco" target="_blank" rel="noopener" data-es="Cómo llegar ↗" data-en="Directions ↗">Cómo llegar ↗</a> <button class="mapshow" data-q="Flora brunch coffee Warankallki 147 Cusco" data-ll="-13.5159799,-71.9753205" data-es="Ver en el mapa" data-en="Show on map">Ver en el mapa</button></li>
+          <li><b>2 · Casa Malaquita</b><small data-es="Larapa · Av. 5, 1er pasaje a la derecha, al costado de la U. Andina (casa verde). Punto de acopio permanente." data-en="Larapa · Av. 5, first passage on the right, next to U. Andina (green house). Permanent drop-off point.">Larapa · Av. 5, 1er pasaje a la derecha, al costado de la U. Andina (casa verde). Punto de acopio permanente.</small><a href="https://www.google.com/maps/search/?api=1&query=Casa%20Malaquita%20Larapa%20Cusco" target="_blank" rel="noopener" data-es="Cómo llegar ↗" data-en="Directions ↗">Cómo llegar ↗</a> <button class="mapshow" data-q="Casa Malaquita Larapa Cusco" data-ll="-13.5380254,-71.9032069" data-es="Ver en el mapa" data-en="Show on map">Ver en el mapa</button></li>
+          <li><b>3 · ValyLac</b><small data-es="Valylac Despensa Artesanal · Yanahuara, Urubamba (Valle Sagrado). Despensa: recibe envases de yogurt y tapitas." data-en="Valylac Despensa Artesanal · Yanahuara, Urubamba (Sacred Valley). Pantry: takes yogurt containers and caps.">Valylac Despensa Artesanal · Yanahuara, Urubamba (Valle Sagrado). Despensa: recibe envases de yogurt y tapitas.</small><a href="https://www.google.com/maps/search/?api=1&query=Valylac%20Despensa%20Artesanal%20Urubamba" target="_blank" rel="noopener" data-es="Cómo llegar ↗" data-en="Directions ↗">Cómo llegar ↗</a> <button class="mapshow" data-q="Valylac Despensa Artesanal Urubamba" data-ll="-13.2767412,-72.1762154" data-es="Ver en el mapa" data-en="Show on map">Ver en el mapa</button></li>
         </ul>
       </div>
     </div>
@@ -817,12 +817,31 @@ footer small{font:.8rem var(--ui);color:#D5E0C8}
   window.addEventListener('hashchange',goHash);
   window.addEventListener('popstate',goHash);
 
-  /* live Google map only on the real domain (embeds are blocked in previews) */
+
+  /* acopio map: all points on one OpenStreetMap (Leaflet) */
+  (function(){
+    var box=document.getElementById('mapbox');if(!box)return;
+    var css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);
+    var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.onload=function(){
+      var el=document.createElement('div');el.id='leafmap';el.style.cssText='position:absolute;inset:0;z-index:1';box.appendChild(el);
+      var map=L.map(el,{scrollWheelZoom:false});
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+      var pts=[],mk={};
+      document.querySelectorAll('.mapshow[data-ll]').forEach(function(b,i){
+        var ll=b.dataset.ll.split(',').map(Number),li=b.closest('li'),name=li.querySelector('b').textContent;
+        var icon=L.divIcon({className:'',html:'<div style="width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#b5462f;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center"><span style="transform:rotate(45deg);color:#fff;font:700 14px Inter,sans-serif">'+(i+1)+'</span></div>',iconSize:[34,34],iconAnchor:[17,34],popupAnchor:[0,-30]});
+        var m=L.marker(ll,{icon:icon}).addTo(map).bindPopup('<b>'+name+'</b><br><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(b.dataset.q)+'" target="_blank" rel="noopener">Cómo llegar ↗</a>');
+        pts.push(ll);mk[i]=m;b.style.display='inline-block';
+        b.addEventListener('click',function(){map.flyTo(ll,16);m.openPopup();box.scrollIntoView({behavior:'smooth',block:'center'})});
+      });
+      map.fitBounds(pts.filter(function(p){return p[0]<-13.45}),{padding:[60,60],maxZoom:14});
+    };
+    document.body.appendChild(s);
+  })();
+
+  /* live embeds only on the real domain (embeds are blocked in previews) */
   if(/greensonqo\.com$/.test(location.hostname)){
-    var f=document.createElement('iframe');f.loading='lazy';f.title='Mapa de puntos de acopio';f.referrerPolicy='no-referrer-when-downgrade';
-    f.src='https://www.google.com/maps?q=Flora%20brunch%20coffee%20Warankallki%20147%20Cusco&z=15&output=embed';
-    document.getElementById('mapbox').appendChild(f);
-    document.querySelectorAll('.mapshow').forEach(function(b){b.style.display='inline-block';b.addEventListener('click',function(){f.src='https://www.google.com/maps?q='+encodeURIComponent(b.dataset.q)+'&z=15&output=embed';document.getElementById('mapbox').scrollIntoView({behavior:'smooth',block:'center'})})});
     document.querySelectorAll('.post[data-embed]').forEach(function(a){var d=document.createElement('div');d.className='post live';var fr=document.createElement('iframe');fr.src=a.dataset.embed;fr.loading='lazy';fr.allow='encrypted-media; fullscreen; picture-in-picture';fr.title=a.querySelector('img').alt;d.appendChild(fr);a.replaceWith(d)});
     document.querySelectorAll('.vid[data-yt]').forEach(function(a){var d=document.createElement('div');d.className=a.className+' has-embed';var fr=document.createElement('iframe');fr.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt;fr.title=a.querySelector('b').textContent;fr.allow='accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';fr.loading='lazy';d.appendChild(fr);a.replaceWith(d)});
   }
